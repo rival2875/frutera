@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #e1e2e4;
+            border-radius: 10px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#007233",
+                        "inverse-primary": "#4ae176",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed": "#00210a",
+                        "tertiary": "#486554",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#f8f9fb",
+                        "on-primary-fixed-variant": "#005321",
+                        "secondary-fixed-dim": "#79db8d",
+                        "surface-container-highest": "#e1e2e4",
+                        "surface-variant": "#e1e2e4",
+                        "on-primary-fixed": "#002109",
+                        "on-tertiary-container": "#2a4637",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#4ae176",
+                        "on-background": "#191c1e",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed": "#caead6",
+                        "on-surface-variant": "#3d4a3d",
+                        "surface-dim": "#d9dadc",
+                        "primary-container": "#22c55e",
+                        "surface": "#f8f9fb",
+                        "surface-container-high": "#e7e8ea",
+                        "secondary": "#006d30",
+                        "tertiary-fixed-dim": "#afceba",
+                        "on-tertiary-fixed-variant": "#314d3e",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#95b3a0",
+                        "surface-container": "#edeef0",
+                        "on-secondary-fixed-variant": "#005323",
+                        "on-surface": "#191c1e",
+                        "on-tertiary-fixed": "#042014",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#92f5a4",
+                        "surface-container-low": "#f3f4f6",
+                        "surface-bright": "#f8f9fb",
+                        "on-primary-container": "#004b1e",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#95f8a7",
+                        "primary": "#006e2f",
+                        "outline": "#6d7b6c",
+                        "inverse-on-surface": "#f0f1f3",
+                        "surface-tint": "#006e2f",
+                        "inverse-surface": "#2e3132",
+                        "primary-fixed": "#6bff8f",
+                        "outline-variant": "#bccbb9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "48px",
+                        "sm": "8px",
+                        "container-max": "1280px",
+                        "md": "16px",
+                        "gutter": "24px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Poppins"],
+                        "label-sm": ["Poppins"],
+                        "label-md": ["Poppins"],
+                        "headline-lg-mobile": ["Poppins"],
+                        "title-md": ["Poppins"],
+                        "headline-lg": ["Poppins"],
+                        "display-lg": ["Poppins"],
+                        "body-lg": ["Poppins"],
+                        "body-sm": ["Poppins"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "label-md": ["14px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "title-md": ["18px", { "lineHeight": "1.5", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="bg-background text-on-surface">
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden"></div>
+
+    <aside id="sidebar"
+        class="fixed left-0 top-0 h-screen w-[240px] bg-surface flex flex-col py-lg px-md border-r border-outline-variant/20 shadow-[0px_4px_20px_rgba(0,0,0,0.04)] z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out">
+        <div class="mb-xl px-md flex justify-between items-center">
+            <img src="logo.png" alt="Logo">
+            <button id="close-sidebar" class="lg:hidden text-on-surface-variant hover:text-primary">
+                <span class="material-symbols-outlined" data-icon="close">close</span>
+            </button>
+        </div>
+        <nav class="flex-1 space-y-sm custom-scrollbar overflow-y-auto">
+            <a class="flex items-center gap-md bg-secondary-container text-on-secondary-container rounded-lg px-md py-sm transition-transform active:scale-95 duration-150"
+                href="#">
+                <span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                <span class="font-label-md text-label-md">Beranda</span>
+            </a>
+            <a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-low transition-colors active:scale-95 duration-150"
+                href="inventaris.html">
+                <span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+                <span class="font-label-md text-label-md">Inventaris</span>
+            </a>
+            <a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-low transition-colors active:scale-95 duration-150"
+                href="sensoris.html">
+                <span class="material-symbols-outlined" data-icon="sensors">sensors</span>
+                <span class="font-label-md text-label-md">Sensoris</span>
+            </a>
+            <a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-low transition-colors active:scale-95 duration-150"
+                href="analisis.html">
+                <span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+                <span class="font-label-md text-label-md">Analisis</span>
+            </a>
+            <a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-low transition-colors active:scale-95 duration-150"
+                href="laporan.html">
+                <span class="material-symbols-outlined" data-icon="description">description</span>
+                <span class="font-label-md text-label-md">Laporan</span>
+            </a>
+            <a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-low transition-colors active:scale-95 duration-150"
+                href="#">
+                <span class="material-symbols-outlined" data-icon="group">group</span>
+                <span class="font-label-md text-label-md">Tim</span>
+            </a>
+            <a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-low transition-colors active:scale-95 duration-150"
+                href="#">
+                <span class="material-symbols-outlined" data-icon="settings">settings</span>
+                <span class="font-label-md text-label-md">Pengaturan</span>
+            </a>
+        </nav>
+    </aside>
+
+    <main class="w-full lg:w-auto lg:ml-[240px] min-h-screen flex flex-col transition-all duration-300">
+        <header class="flex justify-between items-center w-full h-xl px-lg bg-background sticky top-0 z-30">
+            <div class="flex items-center gap-md">
+                <button id="open-sidebar" class="lg:hidden text-on-surface-variant hover:text-primary">
+                    <span class="material-symbols-outlined" data-icon="menu">menu</span>
+                </button>
+            </div>
+            <div class="flex items-center gap-lg">
+                <div class="relative group hidden sm:block">
+                    <input
+                        class="bg-surface-container-low border-none rounded-full px-lg py-xs text-body-sm w-48 sm:w-64 focus:ring-1 focus:ring-primary focus:bg-white transition-all"
+                        placeholder="Cari data..." type="text">
+                    <span
+                        class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant text-md"
+                        data-icon="search">search</span>
+                </div>
+                <div class="flex items-center gap-md">
+                    <button class="text-on-surface-variant hover:text-primary transition-colors">
+                        <span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+                    </button>
+                    <button
+                        class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-sm">
+                        <span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+                        <span class="font-label-md hidden sm:block">Admin</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="p-lg space-y-lg overflow-hidden">
+            <section class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-lg">
+                <div
+                    class="bg-surface-container-lowest p-lg rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.04)] border border-outline-variant/10 hover:translate-y-[-2px] transition-transform">
+                    <div class="flex justify-between items-start mb-md">
+                        <span class="p-sm bg-primary-container/10 rounded-lg text-primary">
+                            <span class="material-symbols-outlined" data-icon="thermostat">thermostat</span>
+                        </span>
+                        <span
+                            class="bg-secondary-container text-on-secondary-container px-sm py-xs rounded-full font-label-sm flex items-center gap-xs">
+                            <span class="material-symbols-outlined text-xs" data-icon="check_circle">check_circle</span>
+                            Stabil
+                        </span>
+                    </div>
+                    <h3 class="font-label-md text-on-surface-variant">Suhu</h3>
+                    <p id="val-suhu" class="font-headline-md text-headline-md mt-xs">24.1°C</p>
+                    <p class="font-body-sm text-on-surface-variant mt-sm">Stabil dari 1 jam lalu</p>
+                </div>
+                <div
+                    class="bg-surface-container-lowest p-lg rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.04)] border border-outline-variant/10 hover:translate-y-[-2px] transition-transform">
+                    <div class="flex justify-between items-start mb-md">
+                        <span class="p-sm bg-primary-container/10 rounded-lg text-primary">
+                            <span class="material-symbols-outlined" data-icon="humidity_mid">humidity_mid</span>
+                        </span>
+                        <span
+                            class="bg-error-container text-on-error-container px-sm py-xs rounded-full font-label-sm flex items-center gap-xs">
+                            <span class="material-symbols-outlined text-xs" data-icon="trending_up">trending_up</span>
+                            +2%
+                        </span>
+                    </div>
+                    <h3 class="font-label-md text-on-surface-variant">Kelembapan</h3>
+                    <p id="val-kelembapan" class="font-headline-md text-headline-md mt-xs">84%</p>
+                    <p class="font-body-sm text-on-surface-variant mt-sm">Naik 2% hari ini</p>
+                </div>
+                <div
+                    class="bg-surface-container-lowest p-lg rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.04)] border border-outline-variant/10 hover:translate-y-[-2px] transition-transform">
+                    <div class="flex justify-between items-start mb-md">
+                        <span class="p-sm bg-primary-container/10 rounded-lg text-primary">
+                            <span class="material-symbols-outlined" data-icon="air">air</span>
+                        </span>
+                        <span
+                            class="bg-secondary-container text-on-secondary-container px-sm py-xs rounded-full font-label-sm">Aman</span>
+                    </div>
+                    <h3 class="font-label-md text-on-surface-variant">Tingkat Etilen</h3>
+                    <p id="val-etilen" class="font-headline-md text-headline-md mt-xs">2.5 ppm</p>
+                    <p class="font-body-sm text-on-surface-variant mt-sm">Batas aman tercapai</p>
+                </div>
+                <div
+                    class="bg-surface-container-lowest p-lg rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.04)] border border-outline-variant/10 hover:translate-y-[-2px] transition-transform">
+                    <div class="flex justify-between items-start mb-md">
+                        <span class="p-sm bg-primary-container/10 rounded-lg text-primary">
+                            <span class="material-symbols-outlined" data-icon="vital_signs">vital_signs</span>
+                        </span>
+                        <span class="text-on-surface-variant/40 px-sm py-xs rounded-full font-label-sm">Live</span>
+                    </div>
+                    <h3 class="font-label-md text-on-surface-variant">Oksigen</h3>
+                    <p id="val-oksigen" class="font-headline-md text-headline-md mt-xs">19.8%</p>
+                    <p class="font-body-sm text-on-surface-variant mt-sm">Pembaruan otomatis</p>
+                </div>
+            </section>
+            
+            <section class="space-y-md">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-y-4">
+                    <h2 class="font-headline-md text-headline-md text-on-surface">Pemantauan Kematangan & Kebusukan</h2>
+                    <div class="flex gap-sm">
+                        <button
+                            class="bg-white px-md py-sm rounded-lg text-label-md border border-outline-variant/30 flex items-center gap-xs">
+                            <span class="material-symbols-outlined text-md"
+                                data-icon="calendar_today">calendar_today</span> Real-time
+                        </button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-lg">
+                    <div
+                        class="bg-surface-container-lowest p-xl rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.04)] relative overflow-hidden group">
+                        <div
+                            class="absolute -right-12 -top-12 w-48 h-48 bg-primary/5 rounded-full blur-3xl group-hover:scale-110 transition-transform">
+                        </div>
+                        <div class="relative z-10">
+                            <div class="flex justify-between items-end mb-xl">
+                                <div>
+                                    <h3 class="font-title-md text-title-md mb-xs">Waktu Matang</h3>
+                                    <p class="font-body-lg text-primary font-medium">Optimal: 2 hari lagi</p>
+                                </div>
+                                <div class="text-right">
+                                    <span class="font-display-lg text-display-lg text-primary">80%</span>
+                                    <p class="font-label-md text-on-surface-variant">Kematangan</p>
+                                </div>
+                            </div>
+                            <div class="w-full h-3 bg-surface-container-highest rounded-full overflow-hidden mb-md">
+                                <div
+                                    class="h-full bg-gradient-to-r from-primary to-secondary-container w-[80%] rounded-full">
+                                </div>
+                            </div>
+                            <div class="flex justify-between font-label-sm text-on-surface-variant">
+                                <span class="">Mentah</span>
+                                <span class="">Matang Sempurna</span>
+                                <span class="">Lewat Matang</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-surface-container-lowest p-xl rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.04)] relative overflow-hidden group">
+                        <div
+                            class="absolute -right-12 -top-12 w-48 h-48 bg-error/5 rounded-full blur-3xl group-hover:scale-110 transition-transform">
+                        </div>
+                        <div class="relative z-10">
+                            <div class="flex justify-between items-end mb-xl">
+                                <div>
+                                    <h3 class="font-title-md text-title-md mb-xs">Waktu Busuk</h3>
+                                    <p class="font-body-lg text-error font-medium">Prediksi: 7 hari lagi</p>
+                                </div>
+                                <div class="text-right">
+                                    <span class="font-display-lg text-display-lg text-error">35%</span>
+                                    <p class="font-label-md text-on-surface-variant">Risiko</p>
+                                </div>
+                            </div>
+                            <div class="w-full h-3 bg-surface-container-highest rounded-full overflow-hidden mb-md">
+                                <div class="h-full bg-gradient-to-r from-orange-400 to-error w-[35%] rounded-full">
+                                </div>
+                            </div>
+                            <div class="font-body-sm text-on-surface-variant italic">Tanpa intervensi lingkungan yang
+                                tepat</div>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="bg-secondary-container/30 border border-secondary/20 p-md rounded-xl flex flex-col sm:flex-row items-start sm:items-center gap-md">
+                    <span class="material-symbols-outlined text-secondary" data-icon="info"
+                        style="font-variation-settings: 'FILL' 1;">info</span>
+                    <p class="font-body-lg text-on-secondary-container flex-1">
+                        <span class="font-bold">Saran tindakan:</span> Pertahankan suhu. Siapkan distribusi segera.
+                    </p>
+                    <button
+                        class="bg-secondary text-on-secondary px-md py-sm rounded-lg font-label-md hover:opacity-90 transition-opacity w-full sm:w-auto">
+                        Kirim Notifikasi Tim
+                    </button>
+                </div>
+            </section>
+            
+            <section class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+                <div class="lg:col-span-2 space-y-lg">
+                    <div class="bg-surface-container-lowest p-lg rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.04)]">
+                        <div class="flex justify-between items-center mb-lg">
+                            <h3 class="font-title-md text-title-md">Tingkat Etilen (ppm) - 7 Hari Terakhir</h3>
+                            <select
+                                class="bg-surface border-none rounded-lg font-label-sm text-on-surface-variant py-xs">
+                                <option>Mingguan</option>
+                                <option>Harian</option>
+                            </select>
+                        </div>
+                        <div class="h-64 flex items-end gap-md px-md">
+                            <div class="flex-1 bg-primary-container/20 rounded-t-lg h-[40%] relative group">
+                                <div
+                                    class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-background text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">
+                                    1.2</div>
+                            </div>
+                            <div class="flex-1 bg-primary-container/30 rounded-t-lg h-[55%] relative group">
+                                <div
+                                    class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-background text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">
+                                    1.8</div>
+                            </div>
+                            <div class="flex-1 bg-primary-container/40 rounded-t-lg h-[45%] relative group">
+                                <div
+                                    class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-background text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">
+                                    1.5</div>
+                            </div>
+                            <div class="flex-1 bg-primary-container/50 rounded-t-lg h-[70%] relative group">
+                                <div
+                                    class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-background text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">
+                                    2.1</div>
+                            </div>
+                            <div class="flex-1 bg-primary-container/60 rounded-t-lg h-[85%] relative group">
+                                <div
+                                    class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-background text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">
+                                    2.4</div>
+                            </div>
+                            <div class="flex-1 bg-primary rounded-t-lg h-[90%] relative group">
+                                <div
+                                    class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-background text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">
+                                    2.5</div>
+                            </div>
+                            <div class="flex-1 bg-primary rounded-t-lg h-[80%] relative group">
+                                <div
+                                    class="absolute -top-8 left-1/2 -translate-x-1/2 bg-on-background text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">
+                                    2.3</div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between mt-md px-md font-label-sm text-on-surface-variant">
+                            <span class="">Sen</span><span class="">Sel</span><span class="">Rab</span><span
+                                class="">Kam</span><span class="">Jum</span><span class="">Sab</span><span
+                                class="">Min</span>
+                        </div>
+                    </div>
+                    <div class="bg-surface-container-lowest p-lg rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.04)]">
+                        <h3 class="font-title-md text-title-md mb-lg">Prediksi Masa Simpan (Hari)</h3>
+                        <div class="space-y-md">
+                            <div class="space-y-xs">
+                                <div class="flex justify-between font-label-sm">
+                                    <span class="">Gudang A (Kontrol Ketat)</span>
+                                    <span class="">12 Hari</span>
+                                </div>
+                                <div class="w-full h-2 bg-surface-container-highest rounded-full overflow-hidden">
+                                    <div class="h-full bg-primary w-[80%] rounded-full"></div>
+                                </div>
+                            </div>
+                            <div class="space-y-xs">
+                                <div class="flex justify-between font-label-sm">
+                                    <span class="">Gudang B (Suhu Ruang)</span>
+                                    <span class="">5 Hari</span>
+                                </div>
+                                <div class="w-full h-2 bg-surface-container-highest rounded-full overflow-hidden">
+                                    <div class="h-full bg-error w-[35%] rounded-full"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="space-y-lg">
+                    <div class="bg-surface-container-lowest p-lg rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.04)]">
+                        <h3 class="font-title-md text-title-md mb-lg">Kesehatan Sistem</h3>
+                        <ul class="space-y-md">
+                            <li class="flex items-center gap-md">
+                                <span class="w-3 h-3 bg-primary rounded-full shrink-0"></span>
+                                <span class="font-body-sm flex-1 truncate">Sensor Suhu (IoT-001)</span>
+                                <span class="font-label-sm text-primary">Aktif</span>
+                            </li>
+                            <li class="flex items-center gap-md">
+                                <span class="w-3 h-3 bg-primary rounded-full shrink-0"></span>
+                                <span class="font-body-sm flex-1 truncate">Gateway Mangga</span>
+                                <span class="font-label-sm text-primary">Aktif</span>
+                            </li>
+                            <li class="flex items-center gap-md">
+                                <span class="w-3 h-3 bg-secondary-container rounded-full shrink-0"></span>
+                                <span class="font-body-sm flex-1 truncate">Database Cloud</span>
+                                <span class="font-label-sm text-on-surface-variant">Syncing</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-primary text-on-primary p-lg rounded-xl shadow-lg relative overflow-hidden">
+                        <span
+                            class="material-symbols-outlined absolute -right-4 -bottom-4 text-white/10 text-[120px] pointer-events-none"
+                            data-icon="psychology">psychology</span>
+                        <h3 class="font-title-md text-title-md mb-md flex items-center gap-sm">
+                            <span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span> Wawasan
+                            AI
+                        </h3>
+                        <div class="space-y-md relative z-10">
+                            <div class="bg-white/10 p-md rounded-lg border border-white/20">
+                                <span
+                                    class="bg-error text-white text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider mb-sm inline-block">Prioritas
+                                    Tinggi</span>
+                                <p class="font-body-sm leading-relaxed">Fluktuasi suhu terdeteksi di zona 3. Risiko
+                                    penguapan air meningkat 12% dalam 4 jam ke depan.</p>
+                            </div>
+                            <div class="bg-white/10 p-md rounded-lg border border-white/20">
+                                <span
+                                    class="bg-secondary-fixed-dim text-on-secondary-fixed px-2 py-0.5 rounded-full font-bold text-[10px] uppercase tracking-wider mb-sm inline-block">Efisiensi</span>
+                                <p class="font-body-sm leading-relaxed">Penyortiran mangga grade A disarankan dilakukan
+                                    dalam 24 jam untuk memaksimalkan harga pasar.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="rounded-xl overflow-hidden h-48 relative shadow-[0px_4px_20px_rgba(0,0,0,0.08)]">
+                        <img class="w-full h-full object-cover"
+                            data-alt="A close-up, high-definition photograph of vibrant, ripe Harumanis mangoes stacked neatly in a modern, clean agricultural facility. The lighting is bright and natural, highlighting the smooth green and yellow skins of the fruit. The overall aesthetic is professional and organic, matching a premium food technology atmosphere with soft shadows and a high-key color palette. The mood is fresh, healthy, and precisely monitored."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7nWIvPtLcP8dW2LrVNARACfymc9oI6SXoYvHQLJzj67MGaL9M1LzUEiS-l9Dv1Ti28L3hKau9sFIfZioMO7Br6eGJKsGEPb_NzKCPUuBZU6Vjn4OUXQu1lFeM4REdogpU1jicLUOq61h5rSkpQ4aBmEb0-w46Xxqvci7RKDVA98L3Aq9abgLQAu79tsuVrhGhStC9Z7eLUY4KeDRrc7ADfTlwkge0W9AAPq6x-J2JoXpDSdJkXTTKae85D5SmqpGr4V87QQw-rQ">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-md">
+                            <p class="text-white font-label-md">Kelompok 001 - Batch C24</p>
+                            <p class="text-white/80 font-body-sm">Pembaruan Visual Terakhir: 10 Menit Lalu</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <footer
+            class="mt-auto p-lg border-t border-outline-variant/20 flex flex-col sm:flex-row gap-y-4 justify-between items-center text-on-surface-variant">
+            <p class="font-body-sm">© 2024 Frutera. All Rights Reserved.</p>
+            <div class="flex gap-md font-label-sm">
+                <a class="hover:text-primary" href="#">Syarat & Ketentuan</a>
+                <a class="hover:text-primary" href="#">Kebijakan Privasi</a>
+            </div>
+        </footer>
+    </main>
+    <style>
+        /* --- Animasi Fade In & Slide Up --- */
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+        }
+
+        /* --- Transisi Mulus untuk Grafik Bar --- */
+        .smooth-bar {
+            transition: width 1.5s cubic-bezier(0.25, 1, 0.5, 1),
+                height 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+    </style>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // --- Script Menu Sidebar Mobile ---
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            const openBtn = document.getElementById('open-sidebar');
+            const closeBtn = document.getElementById('close-sidebar');
+
+            function toggleSidebar() {
+                sidebar.classList.toggle('-translate-x-full');
+                overlay.classList.toggle('hidden');
+            }
+
+            if(openBtn) openBtn.addEventListener('click', toggleSidebar);
+            if(closeBtn) closeBtn.addEventListener('click', toggleSidebar);
+            if(overlay) overlay.addEventListener('click', toggleSidebar);
+
+            // 1. Animasi Staggered Fade-in (Muncul Berurutan)
+            const elementsToAnimate = document.querySelectorAll(
+                'section > div, .bg-surface-container-lowest, .bg-primary, .bg-secondary-container\\/30'
+            );
+
+            elementsToAnimate.forEach((el, index) => {
+                el.classList.add('animate-fade-in-up');
+                el.style.animationDelay = `${index * 0.1}s`;
+            });
+
+            // 2. Fungsi Animasi Counter Angka (Mulai dari 0)
+            const animateValue = (obj, start, end, duration, suffix = '') => {
+                let startTimestamp = null;
+                const step = (timestamp) => {
+                    if (!startTimestamp) startTimestamp = timestamp;
+                    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                    // Logika ease-out agar angkanya melambat di akhir
+                    const easeOut = progress * (2 - progress);
+                    const current = Math.floor(easeOut * (end - start) + start);
+
+                    obj.innerText = current + suffix;
+
+                    if (progress < 1) {
+                        window.requestAnimationFrame(step);
+                    } else {
+                        obj.innerText = end + suffix; // Pastikan berakhir di angka yang pas
+                    }
+                };
+                window.requestAnimationFrame(step);
+            };
+
+            // 3. Menjalankan Animasi Angka (Untuk persentase kematangan & risiko)
+            setTimeout(() => {
+                document.querySelectorAll('.text-display-lg').forEach(el => {
+                    const text = el.innerText;
+                    if (text.includes('%')) {
+                        const targetNum = parseInt(text.replace('%', ''));
+                        animateValue(el, 0, targetNum, 1500, '%');
+                    }
+                });
+            }, 300); // Beri jeda sedikit sampai kotak fade-in muncul
+
+            // 4. Animasi Grafik Horizontal (Progress Bar Kematangan & Prediksi)
+            document.querySelectorAll('div[class*="w-["]').forEach(bar => {
+                const match = bar.className.match(/w-\[(\d+)%\]/);
+                if (match) {
+                    const targetWidth = match[1] + '%';
+                    bar.classList.add('smooth-bar');
+                    bar.style.width = '0%'; // Set ke 0 dulu
+
+                    // Trigger animasi naik ke target
+                    setTimeout(() => {
+                        bar.style.width = targetWidth;
+                    }, 500);
+                }
+            });
+
+            // 5. Animasi Grafik Vertikal (Grafik Etilen Harian)
+            document.querySelectorAll('div[class*="h-\\["]').forEach(bar => {
+                if (bar.classList.contains('rounded-t-lg')) { // Hanya targetkan bar chart
+                    const match = bar.className.match(/h-\[(\d+)%\]/);
+                    if (match) {
+                        const targetHeight = match[1] + '%';
+                        bar.classList.add('smooth-bar');
+                        bar.style.height = '0%'; // Set ke 0 dulu
+
+                        // Trigger animasi naik ke target
+                        setTimeout(() => {
+                            bar.style.height = targetHeight;
+                        }, 700); // Jeda lebih lama biar bergantian dengan bar horizontal
+                    }
+                }
+            });
+        });
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // --- Simulasi Data Sensor Real-Time ---
+            // Fungsi ini akan dijalankan setiap 3000 milidetik (3 detik)
+            setInterval(() => {
+                // 1. Simulasi Sensor Suhu (Fluktuasi ±0.3°C dari 24.1)
+                const suhuBase = 24.1;
+                const randomSuhu = (suhuBase + (Math.random() * 0.6 - 0.3)).toFixed(1);
+                document.getElementById('val-suhu').innerText = randomSuhu + '°C';
+
+                // 2. Simulasi Sensor Kelembapan (Fluktuasi ±2% dari 84%)
+                const humBase = 84;
+                const randomHum = Math.floor(humBase + (Math.random() * 4 - 2));
+                document.getElementById('val-kelembapan').innerText = randomHum + '%';
+
+                // 3. Simulasi Sensor Etilen (Fluktuasi ±0.2 ppm dari 2.5)
+                const ethBase = 2.5;
+                const randomEth = (ethBase + (Math.random() * 0.4 - 0.2)).toFixed(1);
+                document.getElementById('val-etilen').innerText = randomEth + ' ppm';
+
+                // 4. Simulasi Sensor Oksigen (Fluktuasi ±0.4% dari 19.8%)
+                const oxyBase = 19.8;
+                const randomOxy = (oxyBase + (Math.random() * 0.8 - 0.4)).toFixed(1);
+                document.getElementById('val-oksigen').innerText = randomOxy + '%';
+
+                // Opsional: Bikin sedikit efek kedip (flash) pada teks saat update
+                const ids = ['val-suhu', 'val-kelembapan', 'val-etilen', 'val-oksigen'];
+                ids.forEach(id => {
+                    const el = document.getElementById(id);
+                    if(el) {
+                        el.style.opacity = '0.5';
+                        setTimeout(() => { el.style.opacity = '1'; }, 200);
+                    }
+                });
+            }, 3000); // 3000 ms = update setiap 3 detik
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #e1e2e4;
+            border-radius: 10px;
+        }
+
+        /* Animasi Fade In & Slide Up */
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#007233", "inverse-primary": "#4ae176", "on-primary": "#ffffff",
+                        "on-secondary-fixed": "#00210a", "tertiary": "#486554", "surface-container-lowest": "#ffffff",
+                        "background": "#f8f9fb", "on-primary-fixed-variant": "#005321", "secondary-fixed-dim": "#79db8d",
+                        "surface-container-highest": "#e1e2e4", "surface-variant": "#e1e2e4", "on-primary-fixed": "#002109",
+                        "on-tertiary-container": "#2a4637", "on-error": "#ffffff", "primary-fixed-dim": "#4ae176",
+                        "on-background": "#191c1e", "on-tertiary": "#ffffff", "tertiary-fixed": "#caead6",
+                        "on-surface-variant": "#3d4a3d", "surface-dim": "#d9dadc", "primary-container": "#22c55e",
+                        "surface": "#f8f9fb", "surface-container-high": "#e7e8ea", "secondary": "#006d30",
+                        "tertiary-fixed-dim": "#afceba", "on-tertiary-fixed-variant": "#314d3e", "on-error-container": "#93000a",
+                        "error": "#ba1a1a", "tertiary-container": "#95b3a0", "surface-container": "#edeef0",
+                        "on-secondary-fixed-variant": "#005323", "on-surface": "#191c1e", "on-tertiary-fixed": "#042014",
+                        "on-secondary": "#ffffff", "secondary-container": "#92f5a4", "surface-container-low": "#f3f4f6",
+                        "surface-bright": "#f8f9fb", "on-primary-container": "#004b1e", "error-container": "#ffdad6",
+                        "secondary-fixed": "#95f8a7", "primary": "#006e2f", "outline": "#6d7b6c",
+                        "inverse-on-surface": "#f0f1f3", "surface-tint": "#006e2f", "inverse-surface": "#2e3132",
+                        "primary-fixed": "#6bff8f", "outline-variant": "#bccbb9"
+                    },
+                    "spacing": { "xl": "48px", "sm": "8px", "md": "16px", "lg": "24px", "xs": "4px" },
+                    "fontFamily": {
+                        "headline-md": ["Poppins"], "label-sm": ["Poppins"], "label-md": ["Poppins"],
+                        "title-md": ["Poppins"], "headline-lg": ["Poppins"], "display-lg": ["Poppins"],
+                        "body-lg": ["Poppins"], "body-sm": ["Poppins"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-background text-on-surface">
+
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden"></div>
+
+    <aside id="sidebar"
+        class="fixed left-0 top-0 h-screen w-[240px] bg-surface flex flex-col py-lg px-md border-r border-outline-variant/20 shadow-[0px_4px_20px_rgba(0,0,0,0.04)] z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out">
+        <div class="mb-xl px-md flex justify-between items-center">
+            <img src="logo.png" alt="Frutera Logo">
+            <button id="close-sidebar" class="lg:hidden text-on-surface-variant hover:text-primary">
+                <span class="material-symbols-outlined" data-icon="close">close</span>
+            </button>
+        </div>
+        <nav class="flex-1 space-y-sm custom-scrollbar overflow-y-auto">
+            <a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-low rounded-lg transition-colors duration-150"
+                href="index.html">
+                <span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                <span class="font-label-md text-[14px] font-medium">Beranda</span>
+            </a>
+            <a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-low rounded-lg transition-colors duration-150"
+                href="inventaris.html">
+                <span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+                <span class="font-label-md text-[14px] font-medium">Inventaris</span>
+            </a>
+            <a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-low rounded-lg transition-colors duration-150"
+                href="sensoris.html">
+                <span class="material-symbols-outlined" data-icon="sensors">sensors</span>
+                <span class="font-label-md text-[14px] font-medium">Sensoris</span>
+            </a>
+            <a class="flex items-center gap-md bg-secondary-container text-on-secondary-container rounded-lg px-md py-sm transition-transform active:scale-95 duration-150"
+                href="#">
+                <span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+                <span class="font-label-md text-[14px] font-medium">Analisis</span>
+            </a>
+            <a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-low rounded-lg transition-colors duration-150"
+                href="laporan.html">
+                <span class="material-symbols-outlined" data-icon="description">description</span>
+                <span class="font-label-md text-[14px] font-medium">Laporan</span>
+            </a>
+            <a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-low rounded-lg transition-colors duration-150"
+                href="tim.html">
+                <span class="material-symbols-outlined" data-icon="group">group</span>
+                <span class="font-label-md text-[14px] font-medium">Tim</span>
+            </a>
+            <a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-low rounded-lg transition-colors duration-150"
+                href="pengaturan.html">
+                <span class="material-symbols-outlined" data-icon="settings">settings</span>
+                <span class="font-label-md text-[14px] font-medium">Pengaturan</span>
+            </a>
+        </nav>
+    </aside>
+
+    <main class="w-full lg:w-auto lg:ml-[240px] min-h-screen flex flex-col transition-all duration-300">
+        <header class="flex justify-between items-center w-full h-[72px] px-lg bg-background sticky top-0 z-30">
+            <div class="flex items-center gap-md">
+                <button id="open-sidebar" class="lg:hidden text-on-surface-variant hover:text-primary">
+                    <span class="material-symbols-outlined" data-icon="menu">menu</span>
+                </button>
+                <h2 class="font-title-md text-[18px] font-medium text-on-surface truncate">Analisis Prediktif AI</h2>
+            </div>
+            <div class="flex items-center gap-lg">
+                <div class="relative group hidden sm:block">
+                    <input
+                        class="bg-surface-container-low border-none rounded-full px-lg py-sm text-[14px] w-64 focus:ring-1 focus:ring-primary focus:bg-white transition-all"
+                        placeholder="Cari wawasan..." type="text">
+                    <span
+                        class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+                </div>
+                <div class="flex items-center gap-md">
+                    <button class="text-on-surface-variant hover:text-primary transition-colors">
+                        <span class="material-symbols-outlined">notifications</span>
+                    </button>
+                    <button
+                        class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-sm">
+                        <span class="material-symbols-outlined">account_circle</span>
+                        <span class="font-label-md text-[14px] font-medium hidden sm:block">Admin</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="p-lg space-y-lg overflow-x-hidden">
+
+            <section class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-lg">
+                <div
+                    class="bg-surface-container-lowest p-lg rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.04)] animate-element relative overflow-hidden border border-outline-variant/20">
+                    <div class="absolute -right-4 -top-4 w-16 h-16 bg-primary/10 rounded-full blur-xl"></div>
+                    <h3 class="font-label-md text-[14px] text-on-surface-variant flex items-center gap-xs">
+                        <span class="material-symbols-outlined text-[16px] text-primary">psychology</span> Akurasi Prediksi
+                    </h3>
+                    <p class="font-headline-md text-[28px] font-semibold mt-sm"><span class="count-up"
+                            data-val="94">0</span>%</p>
+                    <p
+                        class="text-[12px] text-on-secondary-container mt-xs bg-secondary-container inline-block px-2 py-0.5 rounded">
+                        Berdasarkan data 30 hari</p>
+                </div>
+
+                <div
+                    class="bg-surface-container-lowest p-lg rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.04)] animate-element border border-outline-variant/20">
+                    <h3 class="font-label-md text-[14px] text-on-surface-variant flex items-center gap-xs">
+                        <span class="material-symbols-outlined text-[16px]">data_usage</span> Total Data Diproses
+                    </h3>
+                    <p class="font-headline-md text-[28px] font-semibold mt-sm"><span class="count-up"
+                            data-val="125">0</span>K+</p>
+                    <p class="text-[12px] text-on-surface-variant mt-xs">Titik data suhu & etilen</p>
+                </div>
+
+                <div
+                    class="bg-surface-container-lowest p-lg rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.04)] animate-element border border-outline-variant/20">
+                    <h3 class="font-label-md text-[14px] text-on-surface-variant flex items-center gap-xs">
+                        <span class="material-symbols-outlined text-[16px] text-error">trending_down</span> Penyusutan
+                        (Loss)
+                    </h3>
+                    <p class="font-headline-md text-[28px] font-semibold mt-sm text-error"><span class="count-up"
+                            data-val="2">0</span>.1%</p>
+                    <p
+                        class="text-[12px] text-on-secondary-container mt-xs bg-secondary-container inline-block px-2 py-0.5 rounded">
+                        Menurun 1.5% dari bulan lalu</p>
+                </div>
+
+                <div
+                    class="bg-surface-container-lowest p-lg rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.04)] animate-element border border-outline-variant/20">
+                    <h3 class="font-label-md text-[14px] text-on-surface-variant flex items-center gap-xs">
+                        <span class="material-symbols-outlined text-[16px] text-yellow-600">bolt</span> Efisiensi Energi
+                    </h3>
+                    <p class="font-headline-md text-[28px] font-semibold mt-sm text-yellow-600">+<span class="count-up"
+                            data-val="14">0</span>%</p>
+                    <p class="text-[12px] text-on-surface-variant mt-xs">Optimalisasi chiller otomatis</p>
+                </div>
+            </section>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+
+                <div
+                    class="lg:col-span-2 bg-surface-container-lowest p-lg rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.04)] animate-element border border-outline-variant/20">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-y-4 mb-lg">
+                        <div>
+                            <h3 class="font-title-md text-[16px] font-semibold">Tren Prediksi Kematangan vs Waktu</h3>
+                            <p class="text-[12px] text-on-surface-variant">Mangga Harumanis - Batch #BCH-001 (7 Hari
+                                Kedepan)</p>
+                        </div>
+                        <select
+                            class="bg-surface border border-outline-variant/30 rounded-lg text-[12px] text-on-surface-variant px-md py-sm focus:ring-primary w-full sm:w-auto">
+                            <option>Minggu Ini</option>
+                            <option>Bulan Ini</option>
+                        </select>
+                    </div>
+
+                    <div class="relative h-64 mt-md pt-4 overflow-hidden overflow-x-auto min-w-[500px] lg:min-w-0">
+                        <div class="absolute top-[20%] left-0 w-[800px] lg:w-full border-t border-dashed border-error/50 z-0">
+                            <span class="absolute -top-5 right-2 text-[10px] text-error font-medium">Batas Kritis
+                                Kematangan (80%)</span>
+                        </div>
+
+                        <div class="absolute inset-0 w-[800px] lg:w-full border-b border-l border-outline-variant/30 z-0 pointer-events-none">
+                        </div>
+
+                        <svg class="absolute inset-0 w-[800px] lg:w-full h-full z-10 drop-shadow-md" preserveAspectRatio="none"
+                            viewBox="0 0 700 200">
+                            <defs>
+                                <linearGradient id="gradientArea" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#006e2f" stop-opacity="0.3" />
+                                    <stop offset="100%" stop-color="#006e2f" stop-opacity="0.0" />
+                                </linearGradient>
+                                <style>
+                                    /* Animasi Menggambar Garis */
+                                    .path-line {
+                                        stroke-dasharray: 1000;
+                                        stroke-dashoffset: 1000;
+                                        animation: drawLine 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+                                    }
+
+                                    @keyframes drawLine {
+                                        to {
+                                            stroke-dashoffset: 0;
+                                        }
+                                    }
+
+                                    /* Animasi Munculnya Titik (Dots) */
+                                    .fade-in-dot {
+                                        opacity: 0;
+                                        animation: fadeInDot 0.5s ease-in-out forwards;
+                                    }
+
+                                    @keyframes fadeInDot {
+                                        to {
+                                            opacity: 1;
+                                        }
+                                    }
+                                </style>
+                            </defs>
+
+                            <polygon points="50,200 50,180 150,156 250,130 350,100 450,64 550,30 650,10 650,200"
+                                fill="url(#gradientArea)" class="path-line" style="stroke:none;" />
+
+                            <polyline points="50,180 150,156 250,130 350,100 450,64 550,30 650,10" fill="none"
+                                stroke="#006e2f" stroke-width="3" class="path-line" stroke-linecap="round"
+                                stroke-linejoin="round" />
+
+                            <circle cx="50" cy="180" r="5" fill="#ffffff" stroke="#006e2f" stroke-width="2"
+                                class="fade-in-dot" style="animation-delay: 0.2s" />
+                            <circle cx="150" cy="156" r="5" fill="#ffffff" stroke="#006e2f" stroke-width="2"
+                                class="fade-in-dot" style="animation-delay: 0.4s" />
+                            <circle cx="250" cy="130" r="5" fill="#ffffff" stroke="#006e2f" stroke-width="2"
+                                class="fade-in-dot" style="animation-delay: 0.6s" />
+                            <circle cx="350" cy="100" r="5" fill="#ffffff" stroke="#006e2f" stroke-width="2"
+                                class="fade-in-dot" style="animation-delay: 0.8s" />
+                            <circle cx="450" cy="64" r="5" fill="#ffffff" stroke="#eab308" stroke-width="2"
+                                class="fade-in-dot" style="animation-delay: 1.0s" /> <circle cx="550" cy="30" r="5"
+                                fill="#ffffff" stroke="#dc2626" stroke-width="2" class="fade-in-dot"
+                                style="animation-delay: 1.2s" /> <circle cx="650" cy="10" r="5" fill="#ffffff"
+                                stroke="#dc2626" stroke-width="2" class="fade-in-dot" style="animation-delay: 1.4s" />
+                        </svg>
+
+                        <div class="absolute inset-0 flex justify-between h-full px-[7.14%] z-20 w-[800px] lg:w-full">
+                            <div class="relative w-8 h-full group flex justify-center cursor-pointer">
+                                <div class="absolute bg-on-surface text-white text-[10px] px-2 py-1 rounded shadow-lg opacity-0 group-hover:opacity-100 transition-opacity -translate-y-full mb-2"
+                                    style="bottom: 10%;">10%</div>
+                                <span class="absolute -bottom-6 text-[10px] text-on-surface-variant font-medium">H+1</span>
+                            </div>
+                            <div class="relative w-8 h-full group flex justify-center cursor-pointer">
+                                <div class="absolute bg-on-surface text-white text-[10px] px-2 py-1 rounded shadow-lg opacity-0 group-hover:opacity-100 transition-opacity -translate-y-full mb-2"
+                                    style="bottom: 22%;">22%</div>
+                                <span class="absolute -bottom-6 text-[10px] text-on-surface-variant font-medium">H+2</span>
+                            </div>
+                            <div class="relative w-8 h-full group flex justify-center cursor-pointer">
+                                <div class="absolute bg-on-surface text-white text-[10px] px-2 py-1 rounded shadow-lg opacity-0 group-hover:opacity-100 transition-opacity -translate-y-full mb-2"
+                                    style="bottom: 35%;">35%</div>
+                                <span class="absolute -bottom-6 text-[10px] text-on-surface-variant font-medium">H+3</span>
+                            </div>
+                            <div class="relative w-8 h-full group flex justify-center cursor-pointer">
+                                <div class="absolute bg-on-surface text-white text-[10px] px-2 py-1 rounded shadow-lg opacity-0 group-hover:opacity-100 transition-opacity -translate-y-full mb-2"
+                                    style="bottom: 50%;">50%</div>
+                                <span class="absolute -bottom-6 text-[10px] text-on-surface-variant font-medium">H+4</span>
+                            </div>
+                            <div class="relative w-8 h-full group flex justify-center cursor-pointer">
+                                <div class="absolute bg-on-surface text-white text-[10px] px-2 py-1 rounded shadow-lg opacity-0 group-hover:opacity-100 transition-opacity -translate-y-full mb-2"
+                                    style="bottom: 68%;">68%</div>
+                                <span class="absolute -bottom-6 text-[10px] text-yellow-600 font-semibold">H+5</span>
+                            </div>
+                            <div class="relative w-8 h-full group flex justify-center cursor-pointer">
+                                <div class="absolute bg-error text-white text-[10px] px-2 py-1 rounded shadow-lg opacity-0 group-hover:opacity-100 transition-opacity -translate-y-full mb-2"
+                                    style="bottom: 85%;">85%</div>
+                                <span class="absolute -bottom-6 text-[10px] text-error font-bold">H+6</span>
+                            </div>
+                            <div class="relative w-8 h-full group flex justify-center cursor-pointer">
+                                <div class="absolute bg-error text-white text-[10px] px-2 py-1 rounded shadow-lg opacity-0 group-hover:opacity-100 transition-opacity -translate-y-full mb-2"
+                                    style="bottom: 95%;">95%</div>
+                                <span class="absolute -bottom-6 text-[10px] text-error font-bold">H+7</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-md animate-element">
+                    <div class="bg-primary text-on-primary p-lg rounded-xl shadow-lg relative overflow-hidden h-full">
+                        <span
+                            class="material-symbols-outlined absolute -right-6 -bottom-6 text-white/10 text-[140px] pointer-events-none">auto_awesome</span>
+
+                        <h3 class="font-title-md text-[18px] font-semibold mb-md flex items-center gap-sm relative z-10">
+                            Rekomendasi AI
+                        </h3>
+
+                        <div class="space-y-md relative z-10">
+                            <div class="bg-white/10 p-md rounded-lg border border-white/20 backdrop-blur-sm">
+                                <div class="flex items-center gap-xs mb-xs">
+                                    <span class="material-symbols-outlined text-[16px] text-yellow-300">warning</span>
+                                    <span class="text-yellow-300 text-[12px] font-bold uppercase tracking-wider">Aksi
+                                        Segera</span>
+                                </div>
+                                <p class="font-body-sm text-[13px] leading-relaxed text-white/90">
+                                    Berdasarkan lonjakan etilen, Batch <strong>#BCH-001</strong> akan mencapai kematangan penuh
+                                    dalam 2 hari (H+5). Disarankan untuk menjadwalkan distribusi besok pagi.
+                                </p>
+                            </div>
+
+                            <div class="bg-white/10 p-md rounded-lg border border-white/20 backdrop-blur-sm">
+                                <div class="flex items-center gap-xs mb-xs">
+                                    <span
+                                        class="material-symbols-outlined text-[16px] text-inverse-primary">tips_and_updates</span>
+                                    <span
+                                        class="text-inverse-primary text-[12px] font-bold uppercase tracking-wider">Optimasi</span>
+                                </div>
+                                <p class="font-body-sm text-[13px] leading-relaxed text-white/90">
+                                    Turunkan suhu Zona B sebesar 1.5°C untuk menunda pematangan Pisang Cavendish selama 48 jam
+                                    sesuai pola permintaan pasar akhir pekan.
+                                </p>
+                            </div>
+
+                            <button
+                                class="w-full mt-sm bg-white text-primary font-semibold text-[13px] py-sm rounded hover:bg-surface-container-low transition-colors">
+                                Terapkan Automasi Suhu
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // --- Script Menu Sidebar Mobile ---
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            const openBtn = document.getElementById('open-sidebar');
+            const closeBtn = document.getElementById('close-sidebar');
+
+            function toggleSidebar() {
+                sidebar.classList.toggle('-translate-x-full');
+                overlay.classList.toggle('hidden');
+            }
+
+            if(openBtn) openBtn.addEventListener('click', toggleSidebar);
+            if(closeBtn) closeBtn.addEventListener('click', toggleSidebar);
+            if(overlay) overlay.addEventListener('click', toggleSidebar);
+
+
+            // Animasi kotak muncul berurutan
+            const elementsToAnimate = document.querySelectorAll('.animate-element');
+            elementsToAnimate.forEach((el, index) => {
+                el.classList.add('animate-fade-in-up');
+                el.style.animationDelay = `${index * 0.15}s`;
+            });
+
+            // Animasi angka menghitung (Count Up)
+            const animateValue = (obj, start, end, duration) => {
+                let startTimestamp = null;
+                const step = (timestamp) => {
+                    if (!startTimestamp) startTimestamp = timestamp;
+                    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                    const easeOut = progress * (2 - progress);
+
+                    // Gunakan float/decimal jika angkanya mengandung koma/titik (seperti 2.1)
+                    const isDecimal = end % 1 !== 0;
+                    let current = easeOut * (end - start) + start;
+
+                    obj.innerText = isDecimal ? current.toFixed(1) : Math.floor(current);
+
+                    if (progress < 1) window.requestAnimationFrame(step);
+                    else obj.innerText = end;
+                };
+                window.requestAnimationFrame(step);
+            };
+
+            setTimeout(() => {
+                document.querySelectorAll('.count-up').forEach(el => {
+                    const targetNum = parseFloat(el.getAttribute('data-val'));
+                    animateValue(el, 0, targetNum, 1500);
+                });
+            }, 400);
+        });
+    </script>
+
+</body>
+
+</html>
+
+```

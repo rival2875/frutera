@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #e1e2e4;
+            border-radius: 10px;
+        }
+
+        /* Animasi Fade In & Slide Up */
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#007233", "inverse-primary": "#4ae176", "on-primary": "#ffffff",
+                        "on-secondary-fixed": "#00210a", "tertiary": "#486554", "surface-container-lowest": "#ffffff",
+                        "background": "#f8f9fb", "on-primary-fixed-variant": "#005321", "secondary-fixed-dim": "#79db8d",
+                        "surface-container-highest": "#e1e2e4", "surface-variant": "#e1e2e4", "on-primary-fixed": "#002109",
+                        "on-tertiary-container": "#2a4637", "on-error": "#ffffff", "primary-fixed-dim": "#4ae176",
+                        "on-background": "#191c1e", "on-tertiary": "#ffffff", "tertiary-fixed": "#caead6",
+                        "on-surface-variant": "#3d4a3d", "surface-dim": "#d9dadc", "primary-container": "#22c55e",
+                        "surface": "#f8f9fb", "surface-container-high": "#e7e8ea", "secondary": "#006d30",
+                        "tertiary-fixed-dim": "#afceba", "on-tertiary-fixed-variant": "#314d3e", "on-error-container": "#93000a",
+                        "error": "#ba1a1a", "tertiary-container": "#95b3a0", "surface-container": "#edeef0",
+                        "on-secondary-fixed-variant": "#005323", "on-surface": "#191c1e", "on-tertiary-fixed": "#042014",
+                        "on-secondary": "#ffffff", "secondary-container": "#92f5a4", "surface-container-low": "#f3f4f6",
+                        "surface-bright": "#f8f9fb", "on-primary-container": "#004b1e", "error-container": "#ffdad6",
+                        "secondary-fixed": "#95f8a7", "primary": "#006e2f", "outline": "#6d7b6c",
+                        "inverse-on-surface": "#f0f1f3", "surface-tint": "#006e2f", "inverse-surface": "#2e3132",
+                        "primary-fixed": "#6bff8f", "outline-variant": "#bccbb9"
+                    },
+                    "spacing": { "xl": "48px", "sm": "8px", "md": "16px", "lg": "24px", "xs": "4px" },
+                    "fontFamily": {
+                        "headline-md": ["Poppins"], "label-sm": ["Poppins"], "label-md": ["Poppins"],
+                        "title-md": ["Poppins"], "headline-lg": ["Poppins"], "display-lg": ["Poppins"],
+                        "body-lg": ["Poppins"], "body-sm": ["Poppins"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-background text-on-surface">
+
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden"></div>
+
+    <aside id="sidebar"
+        class="fixed left-0 top-0 h-screen w-[240px] bg-surface flex flex-col py-lg px-md border-r border-outline-variant/20 shadow-[0px_4px_20px_rgba(0,0,0,0.04)] z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out">
+        <div class="mb-xl px-md flex justify-between items-center">
+            <img src="logo.png" alt="Logo">
+            <button id="close-sidebar" class="lg:hidden text-on-surface-variant hover:text-primary">
+                <span class="material-symbols-outlined" data-icon="close">close</span>
+            </button>
+        </div>
+        <nav class="flex-1 space-y-sm custom-scrollbar overflow-y-auto">
+            <a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-low rounded-lg transition-colors duration-150"
+                href="index.html">
+                <span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                <span class="font-label-md text-[14px] font-medium">Beranda</span>
+            </a>
+            <a class="flex items-center gap-md bg-secondary-container text-on-secondary-container rounded-lg px-md py-sm transition-transform active:scale-95 duration-150"
+                href="inventaris.html">
+                <span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+                <span class="font-label-md text-[14px] font-medium">Inventaris</span>
+            </a>
+            <a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-low rounded-lg transition-colors duration-150"
+                href="sensoris.html">
+                <span class="material-symbols-outlined" data-icon="sensors">sensors</span>
+                <span class="font-label-md text-[14px] font-medium">Sensoris</span>
+            </a>
+            <a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-low rounded-lg transition-colors duration-150"
+                href="analisis.html">
+                <span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+                <span class="font-label-md text-[14px] font-medium">Analisis</span>
+            </a>
+            <a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-low rounded-lg transition-colors duration-150"
+                href="laporan.html">
+                <span class="material-symbols-outlined" data-icon="description">description</span>
+                <span class="font-label-md text-[14px] font-medium">Laporan</span>
+            </a>
+            <a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-low transition-colors active:scale-95 duration-150"
+                href="tim.html">
+                <span class="material-symbols-outlined" data-icon="group">group</span>
+                <span class="font-label-md text-label-md">Tim</span>
+            </a>
+            <a class="flex items-center gap-md text-on-surface-variant px-md py-sm hover:bg-surface-container-low transition-colors active:scale-95 duration-150"
+                href="pengaturan.html">
+                <span class="material-symbols-outlined" data-icon="settings">settings</span>
+                <span class="font-label-md text-label-md">Pengaturan</span>
+            </a>
+        </nav>
+    </aside>
+
+    <main class="w-full lg:w-auto lg:ml-[240px] min-h-screen flex flex-col transition-all duration-300">
+        <header class="flex justify-between items-center w-full h-[72px] px-lg bg-background sticky top-0 z-30">
+            <div class="flex items-center gap-md">
+                <button id="open-sidebar" class="lg:hidden text-on-surface-variant hover:text-primary">
+                    <span class="material-symbols-outlined" data-icon="menu">menu</span>
+                </button>
+                <h2 class="font-title-md text-[18px] font-medium text-on-surface truncate">Manajemen Inventaris Gudang</h2>
+            </div>
+            <div class="flex items-center gap-lg">
+                <div class="relative group hidden sm:block">
+                    <input
+                        class="bg-surface-container-low border-none rounded-full px-lg py-sm text-[14px] w-64 focus:ring-1 focus:ring-primary focus:bg-white transition-all"
+                        placeholder="Cari ID Batch..." type="text">
+                    <span
+                        class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+                </div>
+                <div class="flex items-center gap-md">
+                    <button class="text-on-surface-variant hover:text-primary transition-colors">
+                        <span class="material-symbols-outlined">notifications</span>
+                    </button>
+                    <button
+                        class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-sm">
+                        <span class="material-symbols-outlined">account_circle</span>
+                        <span class="font-label-md text-[14px] font-medium hidden sm:block">Admin</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="p-lg space-y-lg">
+
+            <div
+                class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-surface-container-lowest p-md rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.04)] animate-element">
+                <div class="flex flex-col sm:flex-row gap-md w-full md:w-auto">
+                    <select
+                        class="bg-surface border-none rounded-lg text-[14px] text-on-surface-variant px-md py-sm focus:ring-1 focus:ring-primary w-full sm:w-auto">
+                        <option>Semua Komoditas</option>
+                        <option>Mangga Harumanis</option>
+                        <option>Pisang Cavendish</option>
+                        <option>Alpukat Mentega</option>
+                    </select>
+                    <select
+                        class="bg-surface border-none rounded-lg text-[14px] text-on-surface-variant px-md py-sm focus:ring-1 focus:ring-primary w-full sm:w-auto">
+                        <option>Status Kematangan</option>
+                        <option>Penyimpanan Awal</option>
+                        <option>Siap Distribusi</option>
+                        <option>Kritis (Segera Jual)</option>
+                    </select>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-md w-full md:w-auto">
+                    <button
+                        class="flex justify-center items-center gap-xs bg-surface text-on-surface px-md py-sm rounded-lg text-[14px] font-medium border border-outline-variant/30 hover:bg-surface-container-low transition-colors w-full sm:w-auto">
+                        <span class="material-symbols-outlined text-[18px]">download</span> Export CSV
+                    </button>
+                    <button
+                        class="flex justify-center items-center gap-xs bg-primary text-on-primary px-md py-sm rounded-lg text-[14px] font-medium shadow-md hover:opacity-90 transition-opacity w-full sm:w-auto">
+                        <span class="material-symbols-outlined text-[18px]">add</span> Tambah Batch Baru
+                    </button>
+                </div>
+            </div>
+
+            <section class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-lg">
+                <div class="bg-surface-container-lowest p-lg rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.04)] border-l-4 border-primary animate-element">
+                    <h3 class="font-label-md text-[14px] text-on-surface-variant">Total Stok Aktif</h3>
+                    <p class="font-headline-md text-[24px] font-semibold mt-xs"><span class="count-up" data-val="2450">0</span> <span class="text-[14px] font-normal text-on-surface-variant">kg</span></p>
+                </div>
+                <div class="bg-surface-container-lowest p-lg rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.04)] border-l-4 border-secondary-container animate-element">
+                    <h3 class="font-label-md text-[14px] text-on-surface-variant">Siap Distribusi</h3>
+                    <p class="font-headline-md text-[24px] font-semibold mt-xs text-primary"><span class="count-up" data-val="850">0</span> <span class="text-[14px] font-normal text-on-surface-variant">kg</span></p>
+                </div>
+                <div class="bg-surface-container-lowest p-lg rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.04)] border-l-4 border-yellow-400 animate-element">
+                    <h3 class="font-label-md text-[14px] text-on-surface-variant">Menuju Matang</h3>
+                    <p class="font-headline-md text-[24px] font-semibold mt-xs text-yellow-600"><span class="count-up" data-val="1200">0</span> <span class="text-[14px] font-normal text-on-surface-variant">kg</span></p>
+                </div>
+                <div class="bg-surface-container-lowest p-lg rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.04)] border-l-4 border-error animate-element">
+                    <h3 class="font-label-md text-[14px] text-on-surface-variant">Risiko Busuk (Kritis)</h3>
+                    <p class="font-headline-md text-[24px] font-semibold mt-xs text-error"><span class="count-up" data-val="400">0</span> <span class="text-[14px] font-normal text-on-surface-variant">kg</span></p>
+                </div>
+            </section>
+
+            <div
+                class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.04)] overflow-hidden animate-element">
+                <div class="overflow-x-auto w-full">
+                    <table class="w-full text-left border-collapse min-w-[800px]">
+                        <thead class="bg-surface-container-low border-b border-outline-variant/20">
+                            <tr>
+                                <th class="py-md px-lg font-label-md text-[14px] text-on-surface-variant font-medium whitespace-nowrap">ID Batch</th>
+                                <th class="py-md px-lg font-label-md text-[14px] text-on-surface-variant font-medium whitespace-nowrap">Komoditas</th>
+                                <th class="py-md px-lg font-label-md text-[14px] text-on-surface-variant font-medium whitespace-nowrap">Tgl Masuk</th>
+                                <th class="py-md px-lg font-label-md text-[14px] text-on-surface-variant font-medium whitespace-nowrap">Volume</th>
+                                <th class="py-md px-lg font-label-md text-[14px] text-on-surface-variant font-medium whitespace-nowrap">Status AIoT</th>
+                                <th class="py-md px-lg font-label-md text-[14px] text-on-surface-variant font-medium text-center whitespace-nowrap">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-outline-variant/10">
+                            <tr class="hover:bg-surface/50 transition-colors">
+                                <td class="py-md px-lg font-body-sm text-[14px] font-semibold text-primary whitespace-nowrap">#BCH-001</td>
+                                <td class="py-md px-lg font-body-sm text-[14px] whitespace-nowrap">
+                                    <div class="flex items-center gap-sm">
+                                        <span class="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center text-[16px]">🥭</span>
+                                        Mangga Harumanis
+                                    </div>
+                                </td>
+                                <td class="py-md px-lg font-body-sm text-[14px] text-on-surface-variant whitespace-nowrap">15 Jun 2026</td>
+                                <td class="py-md px-lg font-body-sm text-[14px] whitespace-nowrap">850 kg</td>
+                                <td class="py-md px-lg whitespace-nowrap">
+                                    <span class="bg-secondary-container text-on-secondary-container px-sm py-xs rounded-full text-[12px] font-medium flex items-center gap-xs w-max">
+                                        <span class="material-symbols-outlined text-[14px]">check_circle</span> Siap Distribusi
+                                    </span>
+                                </td>
+                                <td class="py-md px-lg text-center whitespace-nowrap">
+                                    <button class="text-primary hover:text-primary-container transition-colors"><span class="material-symbols-outlined">visibility</span></button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-surface/50 transition-colors">
+                                <td class="py-md px-lg font-body-sm text-[14px] font-semibold text-primary whitespace-nowrap">#BCH-002</td>
+                                <td class="py-md px-lg font-body-sm text-[14px] whitespace-nowrap">
+                                    <div class="flex items-center gap-sm">
+                                        <span class="w-8 h-8 rounded-full bg-yellow-100 flex items-center justify-center text-[16px]">🍌</span>
+                                        Pisang Cavendish
+                                    </div>
+                                </td>
+                                <td class="py-md px-lg font-body-sm text-[14px] text-on-surface-variant whitespace-nowrap">16 Jun 2026</td>
+                                <td class="py-md px-lg font-body-sm text-[14px] whitespace-nowrap">1,200 kg</td>
+                                <td class="py-md px-lg whitespace-nowrap">
+                                    <span class="bg-yellow-100 text-yellow-800 px-sm py-xs rounded-full text-[12px] font-medium flex items-center gap-xs w-max">
+                                        <span class="material-symbols-outlined text-[14px]">schedule</span> Proses Pematangan
+                                    </span>
+                                </td>
+                                <td class="py-md px-lg text-center whitespace-nowrap">
+                                    <button class="text-primary hover:text-primary-container transition-colors"><span class="material-symbols-outlined">visibility</span></button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-surface/50 transition-colors">
+                                <td class="py-md px-lg font-body-sm text-[14px] font-semibold text-primary whitespace-nowrap">#BCH-003</td>
+                                <td class="py-md px-lg font-body-sm text-[14px] whitespace-nowrap">
+                                    <div class="flex items-center gap-sm">
+                                        <span class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-[16px]">🥑</span>
+                                        Alpukat Mentega
+                                    </div>
+                                </td>
+                                <td class="py-md px-lg font-body-sm text-[14px] text-on-surface-variant whitespace-nowrap">10 Jun 2026</td>
+                                <td class="py-md px-lg font-body-sm text-[14px] whitespace-nowrap">400 kg</td>
+                                <td class="py-md px-lg whitespace-nowrap">
+                                    <span class="bg-error-container text-on-error-container px-sm py-xs rounded-full text-[12px] font-medium flex items-center gap-xs w-max">
+                                        <span class="material-symbols-outlined text-[14px]">warning</span> Kritis (Cepat Jual)
+                                    </span>
+                                </td>
+                                <td class="py-md px-lg text-center whitespace-nowrap">
+                                    <button class="text-primary hover:text-primary-container transition-colors"><span class="material-symbols-outlined">visibility</span></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-between items-center p-md border-t border-outline-variant/20 gap-4">
+                    <p class="font-body-sm text-[12px] text-on-surface-variant">Menampilkan 1-3 dari 24 Batch</p>
+                    <div class="flex gap-xs">
+                        <button class="p-xs bg-surface border border-outline-variant/30 rounded text-on-surface-variant hover:bg-surface-container"><span class="material-symbols-outlined text-[18px]">chevron_left</span></button>
+                        <button class="px-sm py-xs bg-primary text-on-primary rounded text-[12px] font-medium">1</button>
+                        <button class="px-sm py-xs bg-surface border border-outline-variant/30 rounded text-[12px] font-medium text-on-surface-variant hover:bg-surface-container">2</button>
+                        <button class="p-xs bg-surface border border-outline-variant/30 rounded text-on-surface-variant hover:bg-surface-container"><span class="material-symbols-outlined text-[18px]">chevron_right</span></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        // --- Script Menu Sidebar Mobile ---
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+        const openBtn = document.getElementById('open-sidebar');
+        const closeBtn = document.getElementById('close-sidebar');
+
+        function toggleSidebar() {
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        }
+
+        if(openBtn) openBtn.addEventListener('click', toggleSidebar);
+        if(closeBtn) closeBtn.addEventListener('click', toggleSidebar);
+        if(overlay) overlay.addEventListener('click', toggleSidebar);
+
+        // 1. Animasi Staggered Fade-in untuk kotak-kotak UI
+        const elementsToAnimate = document.querySelectorAll('.animate-element');
+        elementsToAnimate.forEach((el, index) => {
+            el.classList.add('animate-fade-in-up');
+            el.style.animationDelay = `${index * 0.15}s`;
+        });
+
+        // 2. Fungsi Mesin Animasi Counter Angka
+        const animateValue = (obj, start, end, duration) => {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                // Efek ease-out biar angkanya melambat di akhir
+                const easeOut = progress * (2 - progress);
+                const current = Math.floor(easeOut * (end - start) + start);
+                
+                // toLocaleString('en-US') otomatis kasih koma di angka ribuan (misal: 2450 jadi 2,450)
+                obj.innerText = current.toLocaleString('en-US');
+                
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                } else {
+                    obj.innerText = end.toLocaleString('en-US');
+                }
+            };
+            window.requestAnimationFrame(step);
+        };
+
+        // 3. Jalankan Animasi Angkanya
+        setTimeout(() => {
+            document.querySelectorAll('.count-up').forEach(el => {
+                // Ambil target angka dari data-val yang kita buat di HTML tadi
+                const targetNum = parseInt(el.getAttribute('data-val'));
+                animateValue(el, 0, targetNum, 1500); // 1500ms = 1.5 detik
+            });
+        }, 400); // Jeda 400ms biar animasinya nunggu kotaknya muncul (fade-in) dulu
+    });
+</script>
+
+</body>
+
+</html>
